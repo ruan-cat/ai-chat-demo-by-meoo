@@ -1,21 +1,5 @@
-# AGENTS.md
+# ai-chat-demo-by-meoo
 
-## Dependencies
-- **vue-element-plus-x**: AI-oriented Element Plus extension (Bubble, Thinking, Welcome components)
-- **markstream-vue**: Streaming Markdown renderer with incremental DOM updates and virtual window support
-- **@shikijs/stream**: Code block syntax highlighting via markstream-vue integration
-- **element-plus**: UI component library for Vue 3
-- **stream-markdown**: Markdown parsing engine used by markstream-vue
-- **@vueuse/core**: Vue composition utilities for title switching and browser APIs
-- **@supabase/supabase-js**: Supabase client for Edge Function communication
-
-## Architecture
-- Single-page chat interface with streaming AI responses
-- Mock SSE simulation using setTimeout-based chunk delivery
-- MarkStream component handles all Markdown rendering including code blocks
-
-## What Didn't Work
-- ❌ vue-element-plus-x named exports (ChatBubble, Typewriter, Message) — package only provides default export and individual component files under types/components/; switched to manual message layout with MarkStream for content rendering
-
-## Lessons
-- GitHub CLI (`gh`) is not available in sandbox; use curl + GitHub API for repo creation and git push with token-authenticated remote URL
+- 单页 Vue 聊天入口在 [ChatInterface.vue](src/components/ChatInterface.vue)。[requestLLMStream](src/services/ai.ts) 读取 Supabase Edge Function `/functions/v1/ai-chat` 的 SSE 响应并逐块追加文本。
+- 消息布局由聊天组件维护，Markdown 和代码块交给 `markstream-vue`。`vue-element-plus-x` 不提供 `ChatBubble`、`Typewriter`、`Message` 这三个具名导出。
+- 使用 pnpm，开发、构建和预览命令见 [package.json](package.json)。
