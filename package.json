@@ -4,6 +4,9 @@
 	"version": "0.0.0",
 	"packageManager": "pnpm@12.4.1",
 	"type": "module",
+	"engines": {
+		"node": ">=24.24.0"
+	},
 	"scripts": {
 		"dev": "vite --port 3015 --host 0.0.0.0 --strictPort",
 		"build": "vue-tsc -b && vite build",
